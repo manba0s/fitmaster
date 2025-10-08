@@ -24,6 +24,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero-image");
@@ -88,45 +89,38 @@ export default function Home() {
         </section>
 
         <section id="features" className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h3 className="text-3xl font-bold text-primary">Recursos Principais</h3>
-            <p className="mt-2 text-muted-foreground">Tudo que você precisa para uma jornada fitness de sucesso.</p>
-          </div>
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            <Card>
-              <CardHeader className="items-center">
-                <Dumbbell className="h-10 w-10 text-accent" />
-                <CardTitle>Registro de Exercícios</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Monitore seus treinos, incluindo tipo de exercício, duração e intensidade.
-                </CardDescription>
-              </CardContent>
-            </Card>
-             <Card>
-              <CardHeader className="items-center">
-                <Target className="h-10 w-10 text-accent" />
-                <CardTitle>Definição de Metas</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                   Defina metas de fitness e acompanhe seu progresso em direção a elas.
-                </CardDescription>
-              </CardContent>
-            </Card>
-             <Card>
-              <CardHeader className="items-center">
-                <Share2 className="h-10 w-10 text-accent" />
-                <CardTitle>Compartilhamento Social</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Compartilhe suas conquistas com amigos nas redes sociais e inspire outros.
-                </CardDescription>
-              </CardContent>
-            </Card>
-          </div>
+          <Tabs defaultValue="dashboard">
+            <TabsList className="grid w-full grid-cols-4">
+              <TabsTrigger value="dashboard">
+                <LayoutDashboard className="mr-2" />
+                Dashboard
+              </TabsTrigger>
+              <TabsTrigger value="exercise-log">
+                <Dumbbell className="mr-2" />
+                Registro de Exercícios
+              </TabsTrigger>
+              <TabsTrigger value="goal-tracker">
+                <Target className="mr-2" />
+                Metas
+              </TabsTrigger>
+              <TabsTrigger value="share-achievements">
+                <Share2 className="mr-2" />
+                Compartilhar
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="dashboard" className="pt-6">
+              <Dashboard />
+            </TabsContent>
+            <TabsContent value="exercise-log" className="pt-6">
+              <ExerciseLog />
+            </TabsContent>
+            <TabsContent value="goal-tracker" className="pt-6">
+              <GoalTracker />
+            </TabsContent>
+            <TabsContent value="share-achievements" className="pt-6">
+              <ShareAchievements />
+            </TabsContent>
+          </Tabs>
         </section>
 
         <section id="calculator" className="bg-muted py-16">
