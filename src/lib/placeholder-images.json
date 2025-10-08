@@ -3,8 +3,8 @@
     {
       "id": "hero-image",
       "description": "Pessoa levantando peso em uma academia",
-      "imageUrl": "https://picsum.photos/seed/power-lift/1200/800",
-      "imageHint": "gym deadlift"
+      "imageUrl": "https://picsum.photos/seed/new-hero/1200/800",
+      "imageHint": "gym workout"
     },
     {
       "id": "workout-card",
