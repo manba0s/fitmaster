@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   Calculator,
   Dumbbell,
@@ -57,7 +58,9 @@ export default function Home() {
                 Planejador de Treino
                 </a>
             </nav>
-            <Button variant="outline">Cadastre-se</Button>
+            <Link href="/signup">
+              <Button variant="outline">Cadastre-se</Button>
+            </Link>
           </div>
           <Sheet>
             <SheetTrigger asChild>
@@ -77,9 +80,11 @@ export default function Home() {
                 <a href="#planner" className="hover:text-primary">
                   Planejador de Treino
                 </a>
-                <a href="#" className="font-semibold text-primary">
-                  Cadastre-se
-                </a>
+                <Link href="/signup">
+                  <span className="font-semibold text-primary">
+                    Cadastre-se
+                  </span>
+                </Link>
               </nav>
             </SheetContent>
           </Sheet>
