@@ -36,26 +36,29 @@ export default function Home() {
               FitMaster
             </h1>
           </div>
-          <nav className="hidden items-center space-x-2 md:flex">
-            <a
-              href="#features"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
-            >
-              Recursos
-            </a>
-            <a
-              href="#calculator"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
-            >
-              Calculadora de IMC
-            </a>
-            <a
-              href="#planner"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
-            >
-              Planejador de Treino
-            </a>
-          </nav>
+          <div className="hidden items-center space-x-4 md:flex">
+            <nav className="flex items-center space-x-2">
+                <a
+                href="#features"
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
+                >
+                Recursos
+                </a>
+                <a
+                href="#calculator"
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
+                >
+                Calculadora de IMC
+                </a>
+                <a
+                href="#planner"
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
+                >
+                Planejador de Treino
+                </a>
+            </nav>
+            <Button variant="outline">Cadastre-se</Button>
+          </div>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
@@ -73,6 +76,9 @@ export default function Home() {
                 </a>
                 <a href="#planner" className="hover:text-primary">
                   Planejador de Treino
+                </a>
+                <a href="#" className="font-semibold text-primary">
+                  Cadastre-se
                 </a>
               </nav>
             </SheetContent>
