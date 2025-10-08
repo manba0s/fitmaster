@@ -36,7 +36,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <Logo />
             <h1 className="font-headline text-2xl font-bold tracking-tight text-primary">
-              FitJourney
+              FitMaster
             </h1>
           </div>
           <nav className="hidden items-center space-x-4 md:flex">
@@ -135,7 +135,7 @@ export default function Home() {
 
       <footer className="border-t bg-card py-6">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} FitJourney. Todos os direitos reservados.
+          © {new Date().getFullYear()} FitMaster. Todos os direitos reservados.
         </div>
       </footer>
     </div>

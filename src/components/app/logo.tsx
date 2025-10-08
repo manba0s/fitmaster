@@ -10,30 +10,19 @@ const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
     {...props}
   >
     <rect width="100" height="100" rx="20" fill="currentColor" />
-    <g transform="translate(20 20) scale(0.6)">
-      <path
-        d="M35,60 L35,80 L50,80 M60,20 Q70,10 80,20 M70,10 L70,30"
-        stroke="hsl(var(--primary-foreground))"
-        strokeWidth="10"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx="70"
-        cy="10"
-        r="10"
-        fill="hsl(var(--primary-foreground))"
-      />
-      <path
-        d="M20,20 L50,20 L50,50 L20,50 M20,50 L20,80"
-        stroke="hsl(var(--primary-foreground))"
-        strokeWidth="10"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </g>
+    <text
+      x="50%"
+      y="50%"
+      dominantBaseline="central"
+      textAnchor="middle"
+      fontSize="60"
+      fontWeight="bold"
+      fill="hsl(var(--primary-foreground))"
+      fontFamily="sans-serif"
+      dy=".03em"
+    >
+      FM
+    </text>
   </svg>
 );
 
