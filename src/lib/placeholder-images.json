@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-image",
-      "description": "Pessoa se exercitando em uma academia moderna",
-      "imageUrl": "https://picsum.photos/seed/fitmaster-hero-new/1200/800",
-      "imageHint": "gym workout"
+      "description": "Pessoa levantando peso em uma academia",
+      "imageUrl": "https://picsum.photos/seed/deadlift-power/1200/800",
+      "imageHint": "gym deadlift"
     },
     {
       "id": "workout-card",
