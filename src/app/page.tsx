@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import {
   Calculator,
@@ -94,11 +95,11 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
           <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
             <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-              Transforme seu Corpo, Molde seu Futuro
+              Desbloqueie seu Potencial.
             </h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Sua jornada para uma vida mais saudável e forte começa aqui.
-              Acompanhe treinos, defina metas e alcance seu potencial máximo.
+              Planos de treino gerados por IA e acompanhamento inteligente para
+              maximizar seus resultados.
             </p>
             <Button size="lg" className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
               Comece sua Jornada
