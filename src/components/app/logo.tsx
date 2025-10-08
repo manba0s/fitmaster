@@ -1,29 +1,16 @@
-import { cn } from "@/lib/utils";
+import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
-const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 100 100"
-    width="40"
-    height="40"
-    className={cn("text-primary", className)}
-    {...props}
-  >
-    <rect width="100" height="100" rx="20" fill="currentColor" />
-    <text
-      x="50%"
-      y="50%"
-      dominantBaseline="central"
-      textAnchor="middle"
-      fontSize="60"
-      fontWeight="bold"
-      fill="hsl(var(--primary-foreground))"
-      fontFamily="sans-serif"
-      dy=".03em"
-    >
-      FM
-    </text>
-  </svg>
+const Logo = ({ className, ...props }: React.ComponentProps<typeof Image>) => (
+  <div className={cn('relative w-10 h-10', className)}>
+    <Image
+      src="https://i.ibb.co/6r1FvD4/logo.png"
+      alt="FitMaster Logo"
+      fill
+      className="object-contain"
+      {...props}
+    />
+  </div>
 );
 
 export default Logo;
