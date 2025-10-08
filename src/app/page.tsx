@@ -6,6 +6,7 @@ import {
   Bot,
   Share2,
   Target,
+  Menu,
 } from "lucide-react";
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -16,54 +17,70 @@ import ShareAchievements from "@/components/app/share-achievements";
 import WorkoutPlanner from "@/components/app/workout-planner";
 import Dashboard from "@/components/app/dashboard";
 import Logo from "@/components/app/logo";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero-image");
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background">
-      <header className="sticky top-0 z-40 w-full border-b bg-card">
+    <div className="flex min-h-screen w-full flex-col">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <Logo />
-            <h1 className="font-headline text-2xl font-bold tracking-tight text-primary">
+            <h1 className="text-2xl font-bold tracking-tight text-primary">
               FitMaster
             </h1>
           </div>
-          <nav className="hidden items-center space-x-4 md:flex">
+          <nav className="hidden items-center space-x-2 md:flex">
             <a
               href="#features"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
             >
               Recursos
             </a>
             <a
               href="#calculator"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
             >
               Calculadora de IMC
             </a>
             <a
               href="#planner"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
             >
               Planejador de Treino
             </a>
           </nav>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Abrir menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right">
+              <nav className="grid gap-4 text-lg font-medium mt-8">
+                <a href="#features" className="hover:text-primary">
+                  Recursos
+                </a>
+                <a href="#calculator" className="hover:text-primary">
+                  Calculadora de IMC
+                </a>
+                <a href="#planner" className="hover:text-primary">
+                  Planejador de Treino
+                </a>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </header>
 
       <main className="flex-1">
-        <section className="relative h-[60vh] w-full">
+        <section className="relative h-[70vh] w-full">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -74,30 +91,31 @@ export default function Home() {
               priority
             />
           )}
-          <div className="relative z-10 flex h-full flex-col items-center justify-center bg-black/50 p-4 text-center">
-            <h2 className="text-4xl font-bold tracking-tighter text-white sm:text-5xl md:text-6xl">
-              Transforme seu Corpo, Transforme sua Vida
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+          <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
+            <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+              Transforme seu Corpo, Molde seu Futuro
             </h2>
-            <p className="mt-4 max-w-2xl text-lg text-gray-200">
+            <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
               Sua jornada para uma vida mais saudável e forte começa aqui.
               Acompanhe treinos, defina metas e alcance seu potencial máximo.
             </p>
             <Button size="lg" className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
-              Comece Agora
+              Comece sua Jornada
             </Button>
           </div>
         </section>
 
-        <section id="features" className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-          <Tabs defaultValue="dashboard">
-            <TabsList className="grid w-full grid-cols-4">
+        <section id="features" className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
+          <Tabs defaultValue="dashboard" className="w-full">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
               <TabsTrigger value="dashboard">
                 <LayoutDashboard className="mr-2" />
                 Dashboard
               </TabsTrigger>
               <TabsTrigger value="exercise-log">
                 <Dumbbell className="mr-2" />
-                Registro de Exercícios
+                Registro
               </TabsTrigger>
               <TabsTrigger value="goal-tracker">
                 <Target className="mr-2" />
@@ -123,17 +141,17 @@ export default function Home() {
           </Tabs>
         </section>
 
-        <section id="calculator" className="bg-muted py-16">
+        <section id="calculator" className="bg-muted py-20">
           <BmiCalculator />
         </section>
 
-        <section id="planner" className="py-16">
+        <section id="planner" className="py-20">
             <WorkoutPlanner />
         </section>
 
       </main>
 
-      <footer className="border-t bg-card py-6">
+      <footer className="border-t py-8">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
           © {new Date().getFullYear()} FitMaster. Todos os direitos reservados.
         </div>

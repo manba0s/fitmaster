@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Loader2, Wind, Droplets } from 'lucide-react';
+import { Loader2, Wind, Droplets, BrainCircuit } from 'lucide-react';
 import { generatePersonalizedWorkoutPlan, WorkoutPlanOutput } from '@/ai/flows/personalized-workout-plans';
 
 import { Button } from '@/components/ui/button';
@@ -27,14 +27,23 @@ const formSchema = z.object({
 });
 
 const WorkoutPlanDisplay = ({ plan }: { plan: WorkoutPlanOutput }) => (
-  <div className="space-y-4">
-    <div className="p-4 bg-muted rounded-lg">
-      <h3 className="text-xl font-bold text-primary">{plan.title}</h3>
+  <div className="space-y-6">
+    <div className="p-4 bg-muted rounded-lg border">
+      <h3 className="text-2xl font-bold text-primary">{plan.title}</h3>
       <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
     </div>
 
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center text-lg"><BrainCircuit className="mr-2 h-5 w-5 text-accent" /> Justificativa da IA</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted-foreground">{plan.rationale}</p>
+      </CardContent>
+    </Card>
+
     <div className="space-y-2">
-      <h4 className="flex items-center font-semibold"><Wind className="mr-2 h-5 w-5 text-accent" /> Aquecimento</h4>
+      <h4 className="flex items-center font-semibold text-lg"><Wind className="mr-2 h-5 w-5 text-accent" /> Aquecimento</h4>
       <p className="text-sm text-muted-foreground pl-7">{plan.warmUp}</p>
     </div>
 
@@ -78,7 +87,7 @@ const WorkoutPlanDisplay = ({ plan }: { plan: WorkoutPlanOutput }) => (
     </Accordion>
 
     <div className="space-y-2">
-      <h4 className="flex items-center font-semibold"><Droplets className="mr-2 h-5 w-5 text-blue-500" /> Desaquecimento & Alongamento</h4>
+      <h4 className="flex items-center font-semibold text-lg"><Droplets className="mr-2 h-5 w-5 text-blue-500" /> Desaquecimento & Alongamento</h4>
       <p className="text-sm text-muted-foreground pl-7">{plan.coolDown}</p>
     </div>
 
@@ -118,7 +127,7 @@ export default function WorkoutPlanner() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="grid gap-8 lg:grid-cols-3">
       <div className="lg:col-span-1">
         <Card>
           <CardHeader>
@@ -152,7 +161,7 @@ export default function WorkoutPlanner() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <Button type="submit" disabled={isLoading} className="w-full bg-accent hover:bg-accent/90">
+                <Button type="submit" disabled={isLoading} className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Gerar Plano
                 </Button>
@@ -170,8 +179,8 @@ export default function WorkoutPlanner() {
           </CardHeader>
           <CardContent>
             {isLoading && (
-              <div className="flex flex-col items-center justify-center pt-10">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              <div className="flex flex-col items-center justify-center pt-20">
+                <Loader2 className="h-10 w-10 animate-spin text-primary" />
                 <p className="mt-4 text-muted-foreground">Nossa IA está criando seu plano...</p>
               </div>
             )}
@@ -179,9 +188,9 @@ export default function WorkoutPlanner() {
               <WorkoutPlanDisplay plan={workoutPlan} />
             )}
             {!isLoading && !workoutPlan && (
-                <div className="text-center py-10">
-                    <p className="text-muted-foreground">Seu plano de treino aparecerá aqui.</p>
-                    <p className="text-sm text-muted-foreground">Preencha o formulário e clique em "Gerar Plano".</p>
+                <div className="flex flex-col items-center justify-center text-center pt-20">
+                    <p className="text-lg text-muted-foreground">Seu plano de treino aparecerá aqui.</p>
+                    <p className="text-sm text-muted-foreground">Preencha o formulário e deixe nossa IA fazer a mágica.</p>
                 </div>
             )}
           </CardContent>
