@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-image",
-      "description": "Ambiente de academia com equipamentos de musculação",
-      "imageUrl": "https://picsum.photos/seed/fitmaster-gym-bg/1200/800",
-      "imageHint": "gym background"
+      "description": "Pessoa se exercitando em uma academia moderna",
+      "imageUrl": "https://picsum.photos/seed/fitmaster-hero-new/1200/800",
+      "imageHint": "gym workout"
     },
     {
       "id": "workout-card",
