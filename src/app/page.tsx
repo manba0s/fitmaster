@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,6 +12,8 @@ import {
   Share2,
   Target,
   Menu,
+  User as UserIcon,
+  LogOut,
 } from "lucide-react";
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -23,9 +28,37 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import useLocalStorage from '@/hooks/use-local-storage';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+
+type User = {
+  displayName: string;
+  email: string;
+} | null;
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find((img) => img.id === "hero-image");
+  const [user, setUser] = useLocalStorage<User>('fitmaster-user', null);
+
+  const handleLogout = () => {
+    setUser(null);
+  };
+
+  const getInitials = (name: string) => {
+    if (!name) return '';
+    const names = name.split(' ');
+    const initials = names.map(n => n[0]).join('');
+    return initials.slice(0, 2).toUpperCase();
+  }
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -58,9 +91,36 @@ export default function Home() {
                 Planejador de Treino
                 </a>
             </nav>
-            <Link href="/signup">
-              <Button variant="outline">Cadastre-se</Button>
-            </Link>
+            {user ? (
+               <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-9 w-9">
+                       <AvatarFallback>{getInitials(user.displayName)}</AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">{user.displayName}</p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {user.email}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Sair</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+                <Link href="/signup">
+                    <Button variant="outline">Cadastre-se</Button>
+                </Link>
+            )}
           </div>
           <Sheet>
             <SheetTrigger asChild>
@@ -80,11 +140,17 @@ export default function Home() {
                 <a href="#planner" className="hover:text-primary">
                   Planejador de Treino
                 </a>
-                <Link href="/signup">
-                  <span className="font-semibold text-primary">
-                    Cadastre-se
-                  </span>
-                </Link>
+                {user ? (
+                   <button onClick={handleLogout} className="text-left font-semibold text-destructive">
+                    Sair
+                  </button>
+                ) : (
+                  <Link href="/signup">
+                    <span className="font-semibold text-primary">
+                      Cadastre-se
+                    </span>
+                  </Link>
+                )}
               </nav>
             </SheetContent>
           </Sheet>
@@ -95,7 +161,7 @@ export default function Home() {
         <section className="relative h-[70vh] w-full">
           {heroImage && (
             <Image
-              src={heroImage.imageUrl}
+              src="https://i.ibb.co/6RfbRpPS/victor-freitas-Wv-DYd-XDzkhs-unsplash.jpg"
               alt={heroImage.description}
               fill
               className="object-cover"

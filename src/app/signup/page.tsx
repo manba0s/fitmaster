@@ -1,10 +1,10 @@
-
 'use client';
 
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import Logo from '@/components/app/logo';
+import useLocalStorage from '@/hooks/use-local-storage';
 
 const formSchema = z.object({
   displayName: z.string().min(3, 'O nome deve ter pelo menos 3 caracteres.'),
@@ -31,6 +32,8 @@ const formSchema = z.object({
 });
 
 export default function SignUpPage() {
+  const router = useRouter();
+  const [, setUser] = useLocalStorage('fitmaster-user', null);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -41,8 +44,9 @@ export default function SignUpPage() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    // A lógica de cadastro com Firebase virá aqui
-    console.log(values);
+    // Simula o login salvando os dados do usuário no localStorage
+    setUser({ displayName: values.displayName, email: values.email });
+    router.push('/');
   }
 
   return (
