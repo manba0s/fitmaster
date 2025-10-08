@@ -3,7 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'FitJourney',
+  title: 'FitMaster',
   description: 'Your personal fitness tracking companion',
 };
 

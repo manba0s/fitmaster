@@ -26,7 +26,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <Logo />
             <h1 className="font-headline text-2xl font-bold tracking-tight text-primary">
-              FitJourney
+              FitMaster
             </h1>
           </div>
         </div>
