@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Loader2 } from 'lucide-react';
-import { generatePersonalizedWorkoutPlan } from '@/ai/flows/personalized-workout-plans';
+import { generatePersonalizedWorkoutPlan, WorkoutPlanOutput } from '@/ai/flows/personalized-workout-plans';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -13,14 +13,73 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { FITNESS_LEVELS, FITNESS_GOALS } from '@/lib/constants';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 
 const formSchema = z.object({
   fitnessLevel: z.enum(FITNESS_LEVELS, { required_error: 'Por favor, selecione seu nível de fitness.' }),
   goal: z.enum(FITNESS_GOALS, { required_error: 'Por favor, selecione sua meta.' }),
 });
 
+const WorkoutPlanDisplay = ({ plan }: { plan: WorkoutPlanOutput }) => (
+  <div className="space-y-4">
+    <div className="p-4 bg-muted rounded-lg">
+      <h3 className="text-xl font-bold text-primary">{plan.title}</h3>
+      <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
+    </div>
+    <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
+      {plan.weeklySchedule.map((day, index) => (
+        <AccordionItem value={`item-${index}`} key={index}>
+          <AccordionTrigger className="font-semibold text-lg hover:no-underline">
+            <div className="flex items-center gap-4">
+              <span>{day.day}</span>
+              <span className="text-sm font-normal text-muted-foreground">{day.focus}</span>
+            </div>
+          </AccordionTrigger>
+          <AccordionContent>
+            {day.exercises.length > 0 ? (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Exercício</TableHead>
+                    <TableHead>Séries</TableHead>
+                    <TableHead>Reps</TableHead>
+                    <TableHead>Descanso</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {day.exercises.map((exercise, exIndex) => (
+                    <TableRow key={exIndex}>
+                      <TableCell className="font-medium">{exercise.name}</TableCell>
+                      <TableCell>{exercise.sets}</TableCell>
+                      <TableCell>{exercise.reps}</TableCell>
+                      <TableCell>{exercise.rest}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            ) : (
+              <p className="px-4 py-2 text-muted-foreground">Dia de descanso. Aproveite para se recuperar!</p>
+            )}
+          </AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
+     <div className="mt-4 p-4 border-l-4 border-accent bg-accent/10 text-accent-foreground rounded-r-lg">
+        <h4 className="font-semibold">Nota Importante</h4>
+        <p className="text-sm">Lembre-se sempre de fazer um aquecimento adequado antes de iniciar qualquer treino e um desaquecimento com alongamentos ao finalizar. A segurança vem em primeiro lugar!</p>
+      </div>
+  </div>
+);
+
+
 export default function WorkoutPlanner() {
-  const [workoutPlan, setWorkoutPlan] = useState<string | null>(null);
+  const [workoutPlan, setWorkoutPlan] = useState<WorkoutPlanOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -33,7 +92,7 @@ export default function WorkoutPlanner() {
     setWorkoutPlan(null);
     try {
       const result = await generatePersonalizedWorkoutPlan(values);
-      setWorkoutPlan(result.workoutPlan);
+      setWorkoutPlan(result);
     } catch (error) {
       console.error('Erro ao gerar plano de treino:', error);
       toast({
@@ -105,9 +164,7 @@ export default function WorkoutPlanner() {
               </div>
             )}
             {workoutPlan && (
-              <div className="prose prose-sm dark:prose-invert max-w-none p-4 bg-muted rounded-lg font-code whitespace-pre-wrap">
-                {workoutPlan}
-              </div>
+              <WorkoutPlanDisplay plan={workoutPlan} />
             )}
             {!isLoading && !workoutPlan && (
                 <div className="text-center py-10">
