@@ -11,8 +11,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 
 const formSchema = z.object({
-  height: z.coerce.number().positive('Height must be positive.'),
-  weight: z.coerce.number().positive('Weight must be positive.'),
+  height: z.coerce.number().positive('A altura deve ser positiva.'),
+  weight: z.coerce.number().positive('O peso deve ser positivo.'),
 });
 
 interface BmiResult {
@@ -36,16 +36,16 @@ export default function BmiCalculator() {
     let color = '';
 
     if (bmi < 18.5) {
-      category = 'Underweight';
+      category = 'Abaixo do peso';
       color = 'text-blue-500';
     } else if (bmi >= 18.5 && bmi < 24.9) {
-      category = 'Normal weight';
+      category = 'Peso normal';
       color = 'text-green-500';
     } else if (bmi >= 25 && bmi < 29.9) {
-      category = 'Overweight';
+      category = 'Sobrepeso';
       color = 'text-yellow-500';
     } else {
-      category = 'Obesity';
+      category = 'Obesidade';
       color = 'text-red-500';
     }
 
@@ -56,8 +56,8 @@ export default function BmiCalculator() {
     <div className="flex justify-center">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>BMI Calculator</CardTitle>
-          <CardDescription>Calculate your Body Mass Index.</CardDescription>
+          <CardTitle>Calculadora de IMC</CardTitle>
+          <CardDescription>Calcule seu Índice de Massa Corporal.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -65,27 +65,27 @@ export default function BmiCalculator() {
               <div className="grid grid-cols-2 gap-4">
                 <FormField control={form.control} name="height" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Height (cm)</FormLabel>
+                    <FormLabel>Altura (cm)</FormLabel>
                     <FormControl><Input type="number" placeholder="175" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
                 <FormField control={form.control} name="weight" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Weight (kg)</FormLabel>
+                    <FormLabel>Peso (kg)</FormLabel>
                     <FormControl><Input type="number" placeholder="70" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
               </div>
-              <Button type="submit" className="w-full">Calculate BMI</Button>
+              <Button type="submit" className="w-full bg-accent hover:bg-accent/90">Calcular IMC</Button>
             </form>
           </Form>
 
           {bmiResult && (
             <Card className="mt-6 bg-background/50">
               <CardContent className="pt-6 text-center">
-                <p className="text-sm text-muted-foreground">Your BMI is</p>
+                <p className="text-sm text-muted-foreground">Seu IMC é</p>
                 <p className={`text-5xl font-bold ${bmiResult.color}`}>
                   {bmiResult.value.toFixed(1)}
                 </p>

@@ -15,8 +15,8 @@ import { useToast } from '@/hooks/use-toast';
 import { FITNESS_LEVELS, FITNESS_GOALS } from '@/lib/constants';
 
 const formSchema = z.object({
-  fitnessLevel: z.enum(FITNESS_LEVELS, { required_error: 'Please select your fitness level.' }),
-  goal: z.enum(FITNESS_GOALS, { required_error: 'Please select your goal.' }),
+  fitnessLevel: z.enum(FITNESS_LEVELS, { required_error: 'Por favor, selecione seu nível de fitness.' }),
+  goal: z.enum(FITNESS_GOALS, { required_error: 'Por favor, selecione sua meta.' }),
 });
 
 export default function WorkoutPlanner() {
@@ -35,10 +35,10 @@ export default function WorkoutPlanner() {
       const result = await generatePersonalizedWorkoutPlan(values);
       setWorkoutPlan(result.workoutPlan);
     } catch (error) {
-      console.error('Error generating workout plan:', error);
+      console.error('Erro ao gerar plano de treino:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to generate workout plan. Please try again.',
+        title: 'Erro',
+        description: 'Falha ao gerar o plano de treino. Por favor, tente novamente.',
         variant: 'destructive',
       });
     } finally {
@@ -51,17 +51,17 @@ export default function WorkoutPlanner() {
       <div className="lg:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>AI Workout Planner</CardTitle>
-            <CardDescription>Get a personalized workout plan from our AI trainer.</CardDescription>
+            <CardTitle>Planejador de Treino com IA</CardTitle>
+            <CardDescription>Receba um plano de treino personalizado do nosso treinador IA.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField control={form.control} name="fitnessLevel" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Fitness Level</FormLabel>
+                    <FormLabel>Seu Nível de Fitness</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl><SelectTrigger><SelectValue placeholder="Select your level" /></SelectTrigger></FormControl>
+                      <FormControl><SelectTrigger><SelectValue placeholder="Selecione seu nível" /></SelectTrigger></FormControl>
                       <SelectContent>
                         {FITNESS_LEVELS.map(level => <SelectItem key={level} value={level}>{level}</SelectItem>)}
                       </SelectContent>
@@ -71,9 +71,9 @@ export default function WorkoutPlanner() {
                 )} />
                 <FormField control={form.control} name="goal" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Your Main Goal</FormLabel>
+                    <FormLabel>Sua Meta Principal</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl><SelectTrigger><SelectValue placeholder="Select your goal" /></SelectTrigger></FormControl>
+                      <FormControl><SelectTrigger><SelectValue placeholder="Selecione sua meta" /></SelectTrigger></FormControl>
                       <SelectContent>
                         {FITNESS_GOALS.map(goal => <SelectItem key={goal} value={goal}>{goal}</SelectItem>)}
                       </SelectContent>
@@ -81,9 +81,9 @@ export default function WorkoutPlanner() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <Button type="submit" disabled={isLoading} className="w-full">
+                <Button type="submit" disabled={isLoading} className="w-full bg-accent hover:bg-accent/90">
                   {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                  Generate Plan
+                  Gerar Plano
                 </Button>
               </form>
             </Form>
@@ -94,14 +94,14 @@ export default function WorkoutPlanner() {
       <div className="lg:col-span-2">
         <Card className="min-h-[400px]">
           <CardHeader>
-            <CardTitle>Your Custom Plan</CardTitle>
-            <CardDescription>Follow this plan to achieve your goals.</CardDescription>
+            <CardTitle>Seu Plano Personalizado</CardTitle>
+            <CardDescription>Siga este plano para alcançar seus objetivos.</CardDescription>
           </CardHeader>
           <CardContent>
             {isLoading && (
               <div className="flex flex-col items-center justify-center pt-10">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                <p className="mt-4 text-muted-foreground">Our AI is crafting your plan...</p>
+                <p className="mt-4 text-muted-foreground">Nossa IA está criando seu plano...</p>
               </div>
             )}
             {workoutPlan && (
@@ -111,8 +111,8 @@ export default function WorkoutPlanner() {
             )}
             {!isLoading && !workoutPlan && (
                 <div className="text-center py-10">
-                    <p className="text-muted-foreground">Your workout plan will appear here.</p>
-                    <p className="text-sm text-muted-foreground">Fill out the form and click "Generate Plan".</p>
+                    <p className="text-muted-foreground">Seu plano de treino aparecerá aqui.</p>
+                    <p className="text-sm text-muted-foreground">Preencha o formulário e clique em "Gerar Plano".</p>
                 </div>
             )}
           </CardContent>

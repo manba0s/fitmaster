@@ -17,10 +17,10 @@ import { GOAL_UNITS } from '@/lib/constants';
 import type { Goal } from '@/lib/types';
 
 const formSchema = z.object({
-  name: z.string().min(3, 'Goal name must be at least 3 characters.'),
-  target: z.coerce.number().min(1, 'Target must be greater than 0.'),
-  current: z.coerce.number().min(0, 'Current value cannot be negative.').optional().default(0),
-  unit: z.enum(GOAL_UNITS, { required_error: 'Please select a unit.' }),
+  name: z.string().min(3, 'O nome da meta deve ter pelo menos 3 caracteres.'),
+  target: z.coerce.number().min(1, 'O alvo deve ser maior que 0.'),
+  current: z.coerce.number().min(0, 'O valor atual não pode ser negativo.').optional().default(0),
+  unit: z.enum(GOAL_UNITS, { required_error: 'Por favor, selecione uma unidade.' }),
 });
 
 export default function GoalTracker() {
@@ -39,12 +39,12 @@ export default function GoalTracker() {
     };
     setGoals([...goals, newGoal]);
     form.reset({ name: '', current: 0, target: undefined, unit: undefined });
-    toast({ title: 'Goal Added!', description: `You're on your way to ${values.name}.` });
+    toast({ title: 'Meta Adicionada!', description: `Você está a caminho de ${values.name}.` });
   }
 
   const deleteGoal = (id: string) => {
     setGoals(goals.filter(g => g.id !== id));
-    toast({ title: 'Goal Removed', variant: 'destructive' });
+    toast({ title: 'Meta Removida', variant: 'destructive' });
   };
   
   const updateGoalCurrentValue = (id: string, newCurrent: number) => {
@@ -57,30 +57,30 @@ export default function GoalTracker() {
       <div className="lg:col-span-1">
         <Card>
           <CardHeader>
-            <CardTitle>Set a New Goal</CardTitle>
-            <CardDescription>Define what you want to achieve.</CardDescription>
+            <CardTitle>Definir Nova Meta</CardTitle>
+            <CardDescription>Defina o que você quer alcançar.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Goal Name</FormLabel>
-                    <FormControl><Input placeholder="e.g., Run 50km this month" {...field} /></FormControl>
+                    <FormLabel>Nome da Meta</FormLabel>
+                    <FormControl><Input placeholder="ex: Correr 50km este mês" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
                 <div className="grid grid-cols-2 gap-4">
                   <FormField control={form.control} name="current" render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Current</FormLabel>
+                      <FormLabel>Atual</FormLabel>
                       <FormControl><Input type="number" {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )} />
                   <FormField control={form.control} name="target" render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Target</FormLabel>
+                      <FormLabel>Alvo</FormLabel>
                       <FormControl><Input type="number" {...field} /></FormControl>
                       <FormMessage />
                     </FormItem>
@@ -88,9 +88,9 @@ export default function GoalTracker() {
                 </div>
                 <FormField control={form.control} name="unit" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Unit</FormLabel>
+                    <FormLabel>Unidade</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl><SelectTrigger><SelectValue placeholder="Select a unit" /></SelectTrigger></FormControl>
+                      <FormControl><SelectTrigger><SelectValue placeholder="Selecione uma unidade" /></SelectTrigger></FormControl>
                       <SelectContent>
                         {GOAL_UNITS.map(unit => <SelectItem key={unit} value={unit}>{unit}</SelectItem>)}
                       </SelectContent>
@@ -98,7 +98,7 @@ export default function GoalTracker() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <Button type="submit" className="w-full bg-accent hover:bg-accent/90"><PlusCircle className="mr-2 h-4 w-4" /> Add Goal</Button>
+                <Button type="submit" className="w-full bg-accent hover:bg-accent/90"><PlusCircle className="mr-2 h-4 w-4" /> Adicionar Meta</Button>
               </form>
             </Form>
           </CardContent>
@@ -108,8 +108,8 @@ export default function GoalTracker() {
       <div className="lg:col-span-2">
         <Card>
           <CardHeader>
-            <CardTitle>Your Goals</CardTitle>
-            <CardDescription>Track your progress and stay motivated.</CardDescription>
+            <CardTitle>Suas Metas</CardTitle>
+            <CardDescription>Acompanhe seu progresso e mantenha-se motivado.</CardDescription>
           </CardHeader>
           <CardContent>
             {goals.length > 0 ? (
@@ -120,7 +120,7 @@ export default function GoalTracker() {
                        <div className="flex items-start justify-between">
                          <div>
                             <CardTitle className="text-lg">{goal.name}</CardTitle>
-                            <CardDescription>Target: {goal.target} {goal.unit}</CardDescription>
+                            <CardDescription>Alvo: {goal.target} {goal.unit}</CardDescription>
                          </div>
                          <Button variant="ghost" size="icon" onClick={() => deleteGoal(goal.id)}>
                             <Trash2 className="h-4 w-4 text-destructive"/>
@@ -138,7 +138,7 @@ export default function GoalTracker() {
                             <Progress value={(goal.current / goal.target) * 100} className="w-full h-2 [&>div]:bg-accent" />
                         </div>
                         <p className="text-right text-sm text-muted-foreground mt-1">
-                            {Math.round((goal.current / goal.target) * 100)}% complete
+                            {Math.round((goal.current / goal.target) * 100)}% completo
                         </p>
                     </CardContent>
                   </Card>
@@ -146,8 +146,8 @@ export default function GoalTracker() {
               </div>
             ) : (
               <div className="text-center py-10">
-                <p className="text-muted-foreground">You haven't set any goals yet.</p>
-                <p className="text-sm text-muted-foreground">Use the form to add your first one!</p>
+                <p className="text-muted-foreground">Você ainda não definiu nenhuma meta.</p>
+                <p className="text-sm text-muted-foreground">Use o formulário para adicionar a sua primeira!</p>
               </div>
             )}
           </CardContent>
