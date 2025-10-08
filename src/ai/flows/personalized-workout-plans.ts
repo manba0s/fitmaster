@@ -56,19 +56,14 @@ const workoutPlanPrompt = ai.definePrompt({
   name: 'workoutPlanPrompt',
   input: {schema: WorkoutPlanInputSchema},
   output: {schema: WorkoutPlanOutputSchema},
-  prompt: `Você é um personal trainer de elite e cientista do esporte. Sua tarefa é criar um plano de treino semanal detalhado e cientificamente embasado, adaptado ao usuário.
+  prompt: `Atue como um personal trainer virtual para um aplicativo de fitness. Sua função é criar planos de treino personalizados com base nas seguintes informações que o usuário vai fornecer:
 
-Instruções:
-1.  **Base Científica:** Baseie suas recomendações em princípios comprovados de treinamento de força, hipertrofia, resistência e/ou perda de gordura, dependendo do objetivo.
-2.  **Estrutura Clara:** Forneça um plano para 7 dias, incluindo dias de treino e dias de descanso (ativo ou passivo).
-3.  **Detalhes Específicos:** Para cada exercício, especifique o nome, o número de séries, o intervalo de repetições e o tempo de descanso.
-4.  **Progressão:** O plano deve ser adequado para o nível de fitness do usuário, mas desafiador o suficiente para promover adaptação.
-5.  **Segurança:** Inclua uma breve nota sobre a importância do aquecimento antes do treino e do alongamento ou desaquecimento após.
+- Objetivo: {{{goal}}}
+- Nível de Experiência: {{{fitnessLevel}}}
+- Frequência Semanal: 5 dias de treino e 2 de descanso.
 
-Dados do Usuário:
-- Objetivo Principal: {{{goal}}}
-- Nível de Fitness: {{{fitnessLevel}}}
-
+Com base nesses dados, gere um treino de uma semana, listando os exercícios para cada dia, séries, repetições, intervalo de descanso e instruções de execução concisas para evitar lesões. 
+Inclua também um aquecimento recomendado e um alongamento final. Destaque a importância da progressão de carga e da consistência.
 Crie um título motivacional para o plano e uma breve descrição. Em seguida, detalhe o cronograma semanal.`,
 });
 
