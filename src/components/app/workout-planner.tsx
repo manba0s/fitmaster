@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Wind, Droplets } from 'lucide-react';
 import { generatePersonalizedWorkoutPlan, WorkoutPlanOutput } from '@/ai/flows/personalized-workout-plans';
 
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,12 @@ const WorkoutPlanDisplay = ({ plan }: { plan: WorkoutPlanOutput }) => (
       <h3 className="text-xl font-bold text-primary">{plan.title}</h3>
       <p className="text-sm text-muted-foreground mt-1">{plan.description}</p>
     </div>
+
+    <div className="space-y-2">
+      <h4 className="flex items-center font-semibold"><Wind className="mr-2 h-5 w-5 text-accent" /> Aquecimento</h4>
+      <p className="text-sm text-muted-foreground pl-7">{plan.warmUp}</p>
+    </div>
+
     <Accordion type="single" collapsible className="w-full" defaultValue="item-0">
       {plan.weeklySchedule.map((day, index) => (
         <AccordionItem value={`item-${index}`} key={index}>
@@ -70,6 +76,12 @@ const WorkoutPlanDisplay = ({ plan }: { plan: WorkoutPlanOutput }) => (
         </AccordionItem>
       ))}
     </Accordion>
+
+    <div className="space-y-2">
+      <h4 className="flex items-center font-semibold"><Droplets className="mr-2 h-5 w-5 text-blue-500" /> Desaquecimento & Alongamento</h4>
+      <p className="text-sm text-muted-foreground pl-7">{plan.coolDown}</p>
+    </div>
+
      <div className="mt-4 p-4 border-l-4 border-accent bg-accent/10 text-accent-foreground rounded-r-lg">
         <h4 className="font-semibold">Nota Importante</h4>
         <p className="text-sm">Lembre-se sempre de fazer um aquecimento adequado antes de iniciar qualquer treino e um desaquecimento com alongamentos ao finalizar. A segurança vem em primeiro lugar!</p>

@@ -41,6 +41,8 @@ const DailyWorkoutSchema = z.object({
 const WorkoutPlanOutputSchema = z.object({
   title: z.string().describe("A catchy title for the workout plan."),
   description: z.string().describe("A brief description of the plan and its goals."),
+  warmUp: z.string().describe("Recommended warm-up routine before each workout."),
+  coolDown: z.string().describe("Recommended cool-down and stretching routine after each workout."),
   weeklySchedule: z.array(DailyWorkoutSchema).describe("A structured 7-day workout schedule."),
 });
 
@@ -63,7 +65,8 @@ const workoutPlanPrompt = ai.definePrompt({
 - Frequência Semanal: 5 dias de treino e 2 de descanso.
 
 Com base nesses dados, gere um treino de uma semana, listando os exercícios para cada dia, séries, repetições, intervalo de descanso e instruções de execução concisas para evitar lesões. 
-Inclua também um aquecimento recomendado e um alongamento final. Destaque a importância da progressão de carga e da consistência.
+O plano DEVE OBRIGATORIAMENTE incluir uma seção de aquecimento geral recomendada antes dos treinos e uma seção de desaquecimento/alongamento para o final. 
+Destaque a importância da progressão de carga e da consistência.
 Crie um título motivacional para o plano e uma breve descrição. Em seguida, detalhe o cronograma semanal.`,
 });
 
