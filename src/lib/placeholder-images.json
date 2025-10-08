@@ -2,19 +2,19 @@
   "placeholderImages": [
     {
       "id": "hero-image",
-      "description": "Mulher se exercitando em uma academia moderna",
-      "imageUrl": "https://picsum.photos/seed/fitmaster-hero/1200/800",
-      "imageHint": "gym workout"
+      "description": "Pessoa se exercitando em uma academia com fundo escuro",
+      "imageUrl": "https://picsum.photos/seed/fitmaster-hero2/1200/800",
+      "imageHint": "fitness motivation"
     },
     {
       "id": "workout-card",
-      "description": "Dumbbells on a rack in a gym",
+      "description": "Halteres em um rack de academia",
       "imageUrl": "https://picsum.photos/seed/fitjourney2/400/300",
       "imageHint": "gym equipment"
     },
     {
       "id": "goals-card",
-      "description": "A person looking at a mountain peak",
+      "description": "Uma pessoa olhando para o pico de uma montanha",
       "imageUrl": "https://picsum.photos/seed/fitjourney3/400/300",
       "imageHint": "mountain summit"
     }

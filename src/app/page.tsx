@@ -95,11 +95,10 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
           <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
             <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-              Desbloqueie seu Potencial.
+              Transforme seu Corpo, Molde seu Futuro
             </h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Planos de treino gerados por IA e acompanhamento inteligente para
-              maximizar seus resultados.
+              Sua jornada para uma vida mais saudável e forte começa aqui. Acompanhe treinos, defina metas e alcance seu potencial máximo.
             </p>
             <Button size="lg" className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">
               Comece sua Jornada
@@ -109,7 +108,7 @@ export default function Home() {
 
         <section id="features" className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
           <Tabs defaultValue="dashboard" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
+            <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 md:grid-cols-6">
               <TabsTrigger value="dashboard">
                 <LayoutDashboard className="mr-2" />
                 Dashboard
@@ -121,6 +120,14 @@ export default function Home() {
               <TabsTrigger value="goal-tracker">
                 <Target className="mr-2" />
                 Metas
+              </TabsTrigger>
+               <TabsTrigger value="bmi-calculator">
+                <Calculator className="mr-2" />
+                IMC
+              </TabsTrigger>
+              <TabsTrigger value="workout-planner">
+                <Bot className="mr-2" />
+                Planejador
               </TabsTrigger>
               <TabsTrigger value="share-achievements">
                 <Share2 className="mr-2" />
@@ -139,17 +146,14 @@ export default function Home() {
             <TabsContent value="share-achievements" className="pt-6">
               <ShareAchievements />
             </TabsContent>
+            <TabsContent value="bmi-calculator" className="pt-6">
+              <BmiCalculator />
+            </TabsContent>
+            <TabsContent value="workout-planner" className="pt-6">
+                <WorkoutPlanner />
+            </TabsContent>
           </Tabs>
         </section>
-
-        <section id="calculator" className="bg-muted py-20">
-          <BmiCalculator />
-        </section>
-
-        <section id="planner" className="py-20">
-            <WorkoutPlanner />
-        </section>
-
       </main>
 
       <footer className="border-t py-8">
