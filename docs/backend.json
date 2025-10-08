@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the FitJourney application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "Date and time the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "displayName",
+        "creationDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information.  Path-based ownership ensures only the user can access their profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user, matching their Firebase Auth UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/workoutPlans/{workoutPlanId}",
+        "definition": {
+          "entityName": "workoutPlan",
+          "schema": {
+            "$ref": "#/backend/entities/workoutPlan"
+          },
+          "description": "Stores personalized workout plans for each user. Path-based ownership guarantees only the user can access their workout plans.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user who owns the workout plan, matching their Firebase Auth UID."
+            },
+            {
+              "name": "workoutPlanId",
+              "description": "The unique identifier for the workout plan."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore structure prioritizes security, scalability, and debuggability following the prescribed design principles. It creates a simple, robust, and easily debuggable system using Authorization Independence, Structural Segregation and Access Modeling.\n\n*   **Authorization Independence:** User profiles are stored directly under `/users/{userId}`, making access control straightforward based on the user's `uid`. Workout plans are stored under `/users/{userId}/workoutPlans/{workoutPlanId}`, this makes it possible to write rules without `get()` calls.\n*   **Structural Segregation:** User-specific data (profile, workout plans) are segregated under `/users/{userId}`, ensuring a homogeneous security posture. There are no mixed access data.\n*   **Access Modeling:** The structure uses Path-Based ownership for private user data (`/users/{userId}`).\n*   **QAPs (Rules are not Filters):** `list` operations are secured, as access to user data (including workout plans) is strictly controlled by the path-based ownership, and no parent lookups are necessary in the security rules."
+  }
+}
