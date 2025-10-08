@@ -26,6 +26,10 @@ export default function BmiCalculator() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      height: undefined,
+      weight: undefined,
+    },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -66,14 +70,14 @@ export default function BmiCalculator() {
                 <FormField control={form.control} name="height" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Altura (cm)</FormLabel>
-                    <FormControl><Input type="number" placeholder="175" {...field} /></FormControl>
+                    <FormControl><Input type="number" placeholder="175" {...field} value={field.value ?? ''} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
                 <FormField control={form.control} name="weight" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Peso (kg)</FormLabel>
-                    <FormControl><Input type="number" placeholder="70" {...field} /></FormControl>
+                    <FormControl><Input type="number" placeholder="70" {...field} value={field.value ?? ''} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />

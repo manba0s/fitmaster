@@ -29,7 +29,7 @@ export default function GoalTracker() {
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: { name: '', current: 0 },
+    defaultValues: { name: '', current: 0, target: undefined },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
@@ -81,7 +81,7 @@ export default function GoalTracker() {
                   <FormField control={form.control} name="target" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Alvo</FormLabel>
-                      <FormControl><Input type="number" {...field} /></FormControl>
+                      <FormControl><Input type="number" {...field} value={field.value ?? ''} /></FormControl>
                       <FormMessage />
                     </FormItem>
                   )} />
