@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A person running on a trail during sunset",
+      "imageUrl": "https://picsum.photos/seed/fitjourney1/1200/600",
+      "imageHint": "fitness running"
+    },
+    {
+      "id": "workout-card",
+      "description": "Dumbbells on a rack in a gym",
+      "imageUrl": "https://picsum.photos/seed/fitjourney2/400/300",
+      "imageHint": "gym equipment"
+    },
+    {
+      "id": "goals-card",
+      "description": "A person looking at a mountain peak",
+      "imageUrl": "https://picsum.photos/seed/fitjourney3/400/300",
+      "imageHint": "mountain summit"
+    }
+  ]
 }

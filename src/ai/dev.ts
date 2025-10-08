@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/share-fitness-achievements.ts';
+import '@/ai/flows/personalized-workout-plans.ts';
